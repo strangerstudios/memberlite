@@ -386,6 +386,12 @@ function memberlite_get_current_url() {
 		return home_url();
 	}
 
+	// Absolute-form request targets (e.g. "https://example.com/page") would duplicate the host.
+	$request_uri = wp_unslash( $_SERVER['REQUEST_URI'] );
+	if ( '/' !== substr( $request_uri, 0, 1 ) ) {
+		return home_url();
+	}
+
 	// REQUEST_URI already includes any subdirectory, so take only the scheme, host, and port from home_url().
 	$home = wp_parse_url( home_url() );
 	$url  = $home['scheme'] . '://' . $home['host'];
@@ -393,7 +399,7 @@ function memberlite_get_current_url() {
 		$url .= ':' . $home['port'];
 	}
 
-	return esc_url_raw( $url . wp_unslash( $_SERVER['REQUEST_URI'] ) );
+	return esc_url_raw( $url . $request_uri );
 }
 
 /* Get the redirect_to URL to use for "Log In" links. */
