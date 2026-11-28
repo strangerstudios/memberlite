@@ -96,6 +96,7 @@
 	}
 
 	.masthead + .row,
+	:is(.memberlite-layout-sidebar-right, .memberlite-layout-sidebar-left).memberlite-banner-hidden #content > .row,
 	.masthead-post-byline {
 		margin-top: 0;
 	}
