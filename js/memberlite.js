@@ -8,8 +8,10 @@ document.addEventListener('DOMContentLoaded', function () {
 	initStickyNav();
 	initStickyVariation();
 	initBackToTop();
-	initScrollbarWidth();
 });
+
+// Runs immediately, not on DOMContentLoaded, so the variable is set as early as possible.
+initScrollbarWidth();
 
 // ─── Scrollbar Width ─────────────────────────────────────────────────────────
 
@@ -21,7 +23,7 @@ function initScrollbarWidth() {
 	const root = document.documentElement;
 
 	function updateScrollbarWidth() {
-		root.style.setProperty('--memberlite-scrollbar-width', (window.innerWidth - root.clientWidth) + 'px');
+		root.style.setProperty('--memberlite-scrollbar-width', Math.max(0, window.innerWidth - root.clientWidth) + 'px');
 	}
 
 	updateScrollbarWidth();
