@@ -374,24 +374,36 @@ function memberlite_footer_widget_col_class( array $params ): array {
 }
 add_filter( 'dynamic_sidebar_params', 'memberlite_footer_widget_col_class' );
 
+/**
+ * Get the URL of the current request, for use as a "Log In" or "Log Out" redirect.
+ *
+ * @since TBD
+ *
+ * @return string The current URL, or the home URL if the request URI is unavailable.
+ */
+function memberlite_get_current_url() {
+	if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+		return home_url();
+	}
+
+	// REQUEST_URI already includes any subdirectory, so take only the scheme, host, and port from home_url().
+	$home = wp_parse_url( home_url() );
+	$url  = $home['scheme'] . '://' . $home['host'];
+	if ( ! empty( $home['port'] ) ) {
+		$url .= ':' . $home['port'];
+	}
+
+	return esc_url_raw( $url . wp_unslash( $_SERVER['REQUEST_URI'] ) );
+}
+
 /* Get the redirect_to URL to use for "Log In" links. */
 function memberlite_login_redirect_to() {
-	if ( isset( $_SERVER['REQUEST_URI'] ) ) {
-		$redirect_to = home_url( esc_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) );
-	} else {
-		$redirect_to = home_url();
-	}
-	return apply_filters( 'memberlite_login_redirect_to', esc_url( $redirect_to ) );
+	return apply_filters( 'memberlite_login_redirect_to', memberlite_get_current_url() );
 }
 
 /* Get the redirect_to URL to use for "Log Out" links. */
 function memberlite_logout_redirect_to() {
-	if ( isset( $_SERVER['REQUEST_URI'] ) ) {
-		$redirect_to = home_url( esc_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) );
-	} else {
-		$redirect_to = home_url();
-	}
-	return apply_filters(  'memberlite_logout_redirect_to', esc_url( $redirect_to ) );
+	return apply_filters( 'memberlite_logout_redirect_to', memberlite_get_current_url() );
 }
 
 /* Adds a Log Out link in member menu */
