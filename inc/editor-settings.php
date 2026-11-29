@@ -82,7 +82,7 @@ function memberlite_register_editor_settings_post_meta(): void {
 		'type'         => 'boolean',
 		'single'       => true,
 		'default'      => false,
-		'label'        => __( 'Hide Page Title', 'memberlite' ),
+		'label'        => __( 'Hide Title', 'memberlite' ),
 		'auth_callback' => 'memberlite_auth_edit_post_meta'
 	) );
 
