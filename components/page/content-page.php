@@ -7,7 +7,7 @@
  *
  * @package Memberlite
  */
-$aria_attr = memberlite_should_masthead_render() ? ' aria-labelledby="page-title"' : '';
+$aria_attr = memberlite_masthead_has_title() ? ' aria-labelledby="page-title"' : '';
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?> <?php echo $aria_attr; ?>>

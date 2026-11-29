@@ -101,6 +101,7 @@ function memberlite_register_editor_settings_post_meta(): void {
 		'single'       => true,
 		'default'      => 'default',
 		'label'        => __( 'Masthead Text Alignment', 'memberlite' ),
+		'sanitize_callback' => 'memberlite_sanitize_banner_text_alignment_meta',
 		'auth_callback' => 'memberlite_auth_edit_post_meta'
 	) );
 }
@@ -245,18 +246,36 @@ function memberlite_register_post_type_settings_post_meta(): void {
 		}
 
 		foreach ( $settings as $meta_key => list( $type, $default, $label ) ) {
-			register_post_meta( $post_type, $meta_key, array(
+			$args = array(
 				'show_in_rest'  => true,
 				'type'          => $type,
 				'single'        => true,
 				'default'       => $default,
 				'label'         => $label,
 				'auth_callback' => 'memberlite_auth_edit_post_meta',
-			) );
+			);
+
+			if ( '_memberlite_banner_text_alignment' === $meta_key ) {
+				$args['sanitize_callback'] = 'memberlite_sanitize_banner_text_alignment_meta';
+			}
+
+			register_post_meta( $post_type, $meta_key, $args );
 		}
 	}
 }
 add_action( 'wp_loaded', 'memberlite_register_post_type_settings_post_meta' );
+
+/**
+ * Sanitize the `_memberlite_banner_text_alignment` meta value.
+ *
+ * @since TBD
+ *
+ * @param mixed $value 'centered', or anything else for the default left alignment.
+ * @return string
+ */
+function memberlite_sanitize_banner_text_alignment_meta( $value ): string {
+	return 'centered' === $value ? 'centered' : 'default';
+}
 
 /**
  * Remove the Custom Fields meta box from post types that only support custom fields for the Layout or Banner Image panel.

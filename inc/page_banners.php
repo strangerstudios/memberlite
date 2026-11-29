@@ -481,3 +481,24 @@ function memberlite_should_masthead_render(): bool {
 
 	return apply_filters( 'memberlite_banner_show', $memberlite_banner_show, $memberlite_banner_post_id );
 }
+
+/**
+ * Determine if the masthead prints the title with the `page-title` ID.
+ *
+ * @since TBD
+ * @return bool
+ */
+function memberlite_masthead_has_title(): bool {
+	if ( ! memberlite_should_masthead_render() ) {
+		return false;
+	}
+
+	// Single posts show the title in the byline, which ignores Hide Title.
+	if ( is_singular( 'post' ) ) {
+		return true;
+	}
+
+	$memberlite_banner_post_id = memberlite_get_banner_post_id();
+
+	return empty( $memberlite_banner_post_id ) || ! get_post_meta( $memberlite_banner_post_id, '_memberlite_banner_hide_title', true );
+}
