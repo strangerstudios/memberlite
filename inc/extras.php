@@ -222,20 +222,27 @@ function memberlite_get_cpt_display_settings(): array {
 }
 
 /**
- * Returns a display setting for the current view.
+ * Returns a display setting for the current view, or for a given post type.
  *
- * Uses the CPT's own value when the current CPT doesn't inherit from Posts & Archives.
+ * Uses the CPT's own value when the CPT doesn't inherit from Posts & Archives.
  * A CPT with no saved value falls back to the Posts & Archives value.
  *
  * @since 8.0.1
- * @param string $setting A setting ID from memberlite_get_cpt_display_settings().
+ * @since TBD Added the `$post_type` parameter.
+ *
+ * @param string      $setting   A setting ID from memberlite_get_cpt_display_settings().
+ * @param string|null $post_type Post type to get the setting for. Default null for the current view.
  * @return bool
  */
-function memberlite_get_display_theme_mod( string $setting ): bool {
+function memberlite_get_display_theme_mod( string $setting, ?string $post_type = null ): bool {
 	$settings = memberlite_get_cpt_display_settings();
 	$value    = get_theme_mod( $setting, $settings[ $setting ] ?? false );
 
-	$cpt_type = memberlite_get_current_cpt_type();
+	if ( null === $post_type ) {
+		$cpt_type = memberlite_get_current_cpt_type();
+	} else {
+		$cpt_type = in_array( $post_type, memberlite_get_customizer_cpts(), true ) ? $post_type : null;
+	}
 	if ( $cpt_type && ! memberlite_cpt_inherits_posts_archives( $cpt_type ) ) {
 		$value = get_theme_mod( $setting . '_' . $cpt_type, $value );
 	}

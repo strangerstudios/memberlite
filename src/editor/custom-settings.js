@@ -437,35 +437,48 @@ const MemberliteTemplateSettings = () => {
 };
 
 /**
- * Page Settings panel: masthead banner options and prev/next navigation.
- * Pages only.
+ * "{Type} Settings" panel: masthead banner options and prev/next navigation.
+ * Shown on pages, and on posts and CPTs with a Banner Image. Each setting shows when its meta is registered for the post type.
  */
-const MemberlitePageSettings = () => {
-	const postType = useSelect(
-		( select ) => select( 'core/editor' ).getCurrentPostType(),
-		[]
-	);
+const MemberlitePostTypeSettings = () => {
+	const { postType, singularName } = useSelect( ( select ) => {
+		const type = select( 'core/editor' ).getCurrentPostType();
+		return {
+			postType: type,
+			singularName: select( 'core' ).getPostType( type )?.labels?.singular_name,
+		};
+	}, [] );
 
 	// Always call hooks before any conditional return (Rules of Hooks).
 	const [ meta, setMeta ] = useEntityProp( 'postType', postType, 'meta' );
 
-	if ( postType !== 'page' ) {
+	if ( ! meta || ! ( '_memberlite_banner_show' in meta ) ) {
 		return null;
 	}
 
-	const showPrevNextGlobally        = window.memberliteEditorData.showPrevNextSinglePages;
-	const showPageBreadcrumbsGlobally = window.memberliteEditorData.showPageBreadcrumbs; // Check if breadcrumbs are enabled from customizer.
+	const isPage           = postType === 'page';
+	const editorData       = window.memberliteEditorData;
+	const showBreadcrumbs  = isPage ? editorData.showPageBreadcrumbs : editorData.showPostBreadcrumbs; // Customizer setting for this post type.
+	const showPrevNext     = isPage ? editorData.showPrevNextSinglePages : editorData.showPrevNextSinglePosts;
+	const hasHideTitle     = '_memberlite_banner_hide_title' in meta;
+	const hasTextAlignment = '_memberlite_banner_text_alignment' in meta;
+	const hasHidePageNav   = '_memberlite_hide_page_nav' in meta;
 
-	const showBannerValue      = meta?._memberlite_banner_show ?? true; // Banner shows by default; `??` (not `||`) so an explicit `false` isn't overridden.
-	const hideTitleValue       = meta?._memberlite_banner_hide_title || false;
-	const hideBreadcrumbsValue = meta?._memberlite_banner_hide_breadcrumbs || false; // Setting only shows if breadcrumbs are enabled & banner is showing.
-	const textAlignmentValue   = meta?._memberlite_banner_text_alignment ?? 'default';
-	const hidePageNavValue     = meta?._memberlite_hide_page_nav || false;
+	const title = isPage || ! singularName
+		? __( 'Page Settings', textDomain )
+		/* translators: %s: singular post type name, e.g. "Post" or "Course". */
+		: sprintf( __( '%s Settings', textDomain ), singularName );
+
+	const showBannerValue      = meta._memberlite_banner_show ?? true; // Banner shows by default; `??` (not `||`) so an explicit `false` isn't overridden.
+	const hideTitleValue       = meta._memberlite_banner_hide_title || false;
+	const hideBreadcrumbsValue = meta._memberlite_banner_hide_breadcrumbs || false; // Setting only shows if breadcrumbs are enabled & banner is showing.
+	const textAlignmentValue   = meta._memberlite_banner_text_alignment ?? 'default';
+	const hidePageNavValue     = meta._memberlite_hide_page_nav || false;
 
 	return (
 		<PluginDocumentSettingPanel
 			name="memberlite-page-settings"
-			title={__('Page Settings', textDomain)}
+			title={ title }
 			className="memberlite-page-settings"
 		>
 			<VStack spacing={ 4 }>
@@ -479,42 +492,46 @@ const MemberlitePageSettings = () => {
 				/>
 				{ showBannerValue && (
 					<>
-						<ToggleControl
-							__nextHasNoMarginBottom
-							label={__('Hide Page Title', textDomain)}
-							checked={ hideTitleValue }
-							onChange={ ( value ) => {
-								setMeta( { ...meta, _memberlite_banner_hide_title: value } );
-							} }
-						/>
-						{ showPageBreadcrumbsGlobally && (
+						{ hasHideTitle && (
 							<ToggleControl
 								__nextHasNoMarginBottom
-								label={__('Hide Page Breadcrumbs', textDomain)}
+								label={__('Hide Title', textDomain)}
+								checked={ hideTitleValue }
+								onChange={ ( value ) => {
+									setMeta( { ...meta, _memberlite_banner_hide_title: value } );
+								} }
+							/>
+						)}
+						{ showBreadcrumbs && (
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={__('Hide Breadcrumbs', textDomain)}
 								checked={ hideBreadcrumbsValue }
 								onChange={ ( value ) => {
 									setMeta( { ...meta, _memberlite_banner_hide_breadcrumbs: value } );
 								} }
 							/>
 						)}
-						<RadioControl
-							label={__('Masthead Text Alignment', textDomain)}
-							help={__('Choose the text alignment for the content inside the masthead banner.', textDomain)}
-							selected={ textAlignmentValue }
-							options={ [
-								{ label: __('Left', textDomain), value: 'default' },
-								{ label: __('Center', textDomain), value: 'centered' },
-							] }
-							onChange={ ( value ) => {
-								setMeta( { ...meta, _memberlite_banner_text_alignment: value } );
-							} }
-						/>
+						{ hasTextAlignment && (
+							<RadioControl
+								label={__('Masthead Text Alignment', textDomain)}
+								help={__('Choose the text alignment for the content inside the masthead banner.', textDomain)}
+								selected={ textAlignmentValue }
+								options={ [
+									{ label: __('Left', textDomain), value: 'default' },
+									{ label: __('Center', textDomain), value: 'centered' },
+								] }
+								onChange={ ( value ) => {
+									setMeta( { ...meta, _memberlite_banner_text_alignment: value } );
+								} }
+							/>
+						)}
 					</>
 				)}
-				{ showPrevNextGlobally && (
+				{ showPrevNext && hasHidePageNav && (
 					<ToggleControl
 						__nextHasNoMarginBottom
-						label={__('Hide Prev/Next Page Navigation', textDomain)}
+						label={__('Hide Prev/Next Navigation', textDomain)}
 						checked={ hidePageNavValue }
 						onChange={ ( value ) => {
 							setMeta( { ...meta, _memberlite_hide_page_nav: value } );
@@ -535,7 +552,7 @@ registerPlugin( 'memberlite-template-settings', {
 } );
 
 registerPlugin( 'memberlite-page-settings', {
-	render: MemberlitePageSettings,
+	render: MemberlitePostTypeSettings,
 } );
 
 registerPlugin( 'memberlite-banner-image', {

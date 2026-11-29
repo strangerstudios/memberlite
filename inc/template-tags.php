@@ -116,6 +116,11 @@ if ( ! function_exists( 'memberlite_post_nav' ) ) :
 	 * Display navigation to next/previous post when applicable.
 	 */
 	function memberlite_post_nav() {
+		// Return early if this post is set to hide the navigation.
+		if ( get_post_meta( get_the_ID(), '_memberlite_hide_page_nav', true ) ) {
+			return;
+		}
+
 		$previous = ( is_attachment() ) ? get_post( get_post()->post_parent ) : get_adjacent_post( false, '', true );
 		$next     = get_adjacent_post( false, '', false );
 

@@ -218,6 +218,47 @@ function memberlite_register_banner_image_post_meta(): void {
 add_action( 'wp_loaded', 'memberlite_register_banner_image_post_meta' );
 
 /**
+ * Register the masthead and navigation settings for posts and CPTs, shown in the "{Type} Settings" panel.
+ *
+ * Pages register these in memberlite_register_editor_settings_post_meta(). Uses the post types with a
+ * registered Banner Image, which already support custom fields and the REST API. Single posts show a byline
+ * in the masthead instead of a page title, so they don't get Hide Title or Masthead Text Alignment.
+ *
+ * @since TBD
+ * @return void
+ */
+function memberlite_register_post_type_settings_post_meta(): void {
+	foreach ( memberlite_get_banner_image_post_types() as $post_type ) {
+		if ( 'page' === $post_type || ! registered_meta_key_exists( 'post', memberlite_get_banner_image_meta_key( $post_type ), $post_type ) ) {
+			continue;
+		}
+
+		$settings = array(
+			'_memberlite_banner_show'             => array( 'boolean', true, __( 'Show Masthead Banner', 'memberlite' ) ),
+			'_memberlite_banner_hide_breadcrumbs' => array( 'boolean', false, __( 'Hide Breadcrumbs', 'memberlite' ) ),
+			'_memberlite_hide_page_nav'           => array( 'boolean', false, __( 'Hide Prev/Next Navigation', 'memberlite' ) ),
+		);
+
+		if ( 'post' !== $post_type ) {
+			$settings['_memberlite_banner_hide_title']     = array( 'boolean', false, __( 'Hide Title', 'memberlite' ) );
+			$settings['_memberlite_banner_text_alignment'] = array( 'string', 'default', __( 'Masthead Text Alignment', 'memberlite' ) );
+		}
+
+		foreach ( $settings as $meta_key => list( $type, $default, $label ) ) {
+			register_post_meta( $post_type, $meta_key, array(
+				'show_in_rest'  => true,
+				'type'          => $type,
+				'single'        => true,
+				'default'       => $default,
+				'label'         => $label,
+				'auth_callback' => 'memberlite_auth_edit_post_meta',
+			) );
+		}
+	}
+}
+add_action( 'wp_loaded', 'memberlite_register_post_type_settings_post_meta' );
+
+/**
  * Remove the Custom Fields meta box from post types that only support custom fields for the Layout or Banner Image panel.
  *
  * @since 8.0
@@ -376,6 +417,8 @@ function memberlite_enqueue_custom_editor_assets(): void {
 			'manageHeadersUrl'        => admin_url( 'edit.php?post_type=memberlite_header' ),
 			'manageFootersUrl'        => admin_url( 'edit.php?post_type=memberlite_footer' ),
 			'showPageBreadcrumbs'     => get_theme_mod( 'page_breadcrumbs', false ), // Global customizer setting
+			'showPostBreadcrumbs'     => $post && 'page' !== $post->post_type ? memberlite_get_display_theme_mod( 'post_breadcrumbs', $post->post_type ) : false,
+			'showPrevNextSinglePosts' => $post && 'page' !== $post->post_type ? memberlite_get_display_theme_mod( 'memberlite_post_nav', $post->post_type ) : false,
 			'layout'                  => $post && in_array( $post->post_type, memberlite_get_layout_post_types(), true ) ? memberlite_get_editor_layout_data( $post ) : null,
 			'bannerImageMetaKey'      => $banner_meta_key && registered_meta_key_exists( 'post', $banner_meta_key, $post->post_type ) ? $banner_meta_key : null,
 		)
