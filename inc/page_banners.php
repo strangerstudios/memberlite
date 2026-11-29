@@ -468,7 +468,7 @@ function memberlite_should_masthead_render(): bool {
 	$memberlite_banner_show    = true;
 	$memberlite_banner_post_id = memberlite_get_banner_post_id();
 
-	// Pages and post types with a Banner Image have the "Show Masthead Banner" toggle.
+	// Post types that register the "Show Masthead Banner" setting.
 	if ( ! empty( $memberlite_banner_post_id ) && registered_meta_key_exists( 'post', '_memberlite_banner_show', get_post_type( $memberlite_banner_post_id ) ) ) {
 		$show_banner_meta = get_post_meta( $memberlite_banner_post_id, '_memberlite_banner_show', true );
 
