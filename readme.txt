@@ -1,9 +1,9 @@
 === Memberlite ===
 Contributors: kimannwall, strangerstudios
 Requires at least: 6.4
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 8.0.1
+Stable tag: 8.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: one-column, two-columns, left-sidebar, right-sidebar, flexible-header, custom-background, custom-colors, custom-header, custom-menu, custom-logo, editor-style, featured-images, footer-widgets, theme-options, threaded-comments, translation-ready, e-commerce
@@ -86,6 +86,22 @@ Memberlite includes formatting for LifterLMS, WooCommerce, bbPress, and BuddyPre
 [Install Paid Memberships Pro »](https://www.paidmembershipspro.com/documentation/download/)
 
 == Changelog ==
+
+= 8.0.2 - 2026-11-29 =
+* SECURITY: The `[memberlite_subpagelist]` and `[memberlite_recent_posts]` shortcodes only list publicly viewable post types. Before, a user who could preview a draft could use them to list items from non-public post types. #405 @kimcoleman
+* FEATURE: Added a motion layer: links and buttons fade between colors, buttons press in, arrow buttons nudge, accordions, Details blocks and header submenus open and close smoothly, and same-site page changes crossfade. Turn it off with the new Add Subtle Motion setting in Appearance > Customize > General (on by default) or for one section with the `memberlite-no-motion` class. Nothing moves for visitors who prefer reduced motion. Adds motion tokens in `theme.json`, the `memberlite_has_motion` filter and an optional `memberlite-motion` in-view script for child themes. See the Motion section of `DESIGN.md`. #406 @kimcoleman
+* FEATURE: Posts and custom post types have a {Type} Settings panel in the block editor (for example, Post Settings or Course Settings) to hide the masthead banner, breadcrumbs and prev/next navigation. Custom post types can also hide the title and set the masthead text alignment. Pages keep the Page Settings panel, with shorter labels: Hide Title, Hide Breadcrumbs and Hide Prev/Next Navigation. #415 @kimcoleman
+* ENHANCEMENT: With Override PMPro Colors on, PMPro's buttons use the Button color instead of the Primary color, so they match the rest of the site. PMPro's outline buttons, text links and pagination also use the Button color. #404, #410 @kimcoleman
+* ENHANCEMENT: The `memberlite_get_display_theme_mod()` function takes an optional `$post_type` parameter. Added `memberlite_masthead_has_title()`. #415 @kimcoleman
+* ENHANCEMENT: Memberlite > Dashboard's View Theme Demo link goes to templates.pmpro.site, and the Site Branding and Customizing docs links go to the current Customize docs page. #401, #413 @kimcoleman
+* ENHANCEMENT: Updated "Tested up to" to WordPress 7.1.5. @kimcoleman
+* BUG FIX: Full-width blocks on phones no longer run past the screen edge in sidebar layouts. Only full-width blocks in the content column get the negative side margin now; header and footer variations and other full-width content outside `.columns` don't. Child themes that patched the footer overflow can remove that fix. #409 @kimcoleman
+* BUG FIX: Wide and full-width blocks no longer cause a horizontal scrollbar in browsers that show a classic scrollbar. #408 @kimcoleman
+* BUG FIX: Centered images keep their top and bottom block spacing. #407 @kimcoleman
+* BUG FIX: Sidebar layouts keep the space above the content and sidebar when the masthead banner is hidden. #412 @kimcoleman
+* BUG FIX: Hiding the masthead with the `memberlite_banner_show` filter also adds the `memberlite-banner-hidden` body class. #411 @kimcoleman
+* BUG FIX: The member menu's Log In and Log Out links return you to the right page when the URL has more than one query parameter or non-ASCII characters, or on a subdirectory install. The `memberlite_login_redirect_to` and `memberlite_logout_redirect_to` filters now receive an unescaped URL. #414 @kimcoleman
+* BUG FIX: Slanted Group blocks with a gradient preset no longer show a band of the gradient's first color above the slant. #402 @kimcoleman
 
 = 8.0.1 - 2026-11-12 =
 * FEATURE: Added seven gradient presets built from the color scheme, so they follow scheme changes. They replace core's gradients in the block editor picker; content that already uses core gradients is unaffected. #397 @kimcoleman

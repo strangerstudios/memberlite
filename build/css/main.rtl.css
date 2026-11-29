@@ -36,6 +36,7 @@
 6.0 Plugins
 	6.1 Paid Memberships Pro (_pmpro.scss)
 	6.2 bbPress (_bbpress.scss)
+7.0 Motion (_motion.scss)
 */
 /*--------------------------------------------------------------
  BASE | GLOBAL
@@ -148,15 +149,11 @@ button:focus-visible {
   outline: thin dotted var(--memberlite-color-button);
 }
 
-a,
-button {
-  transition: all 0.3s ease-in-out;
-}
-a:hover, a:active, a:focus,
-button:hover,
-button:active,
-button:focus {
-  transition: all 0.3s ease-in-out;
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) a:where(:not(.memberlite-no-motion, .memberlite-no-motion *)),
+  :where(body.memberlite-has-motion) button:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    transition: color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), background-color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
 }
 
 hr {
@@ -472,9 +469,9 @@ big {
 }
 
 @media (max-width: 767px) {
-  .alignfull {
-    margin-left: -2.35rem;
-    margin-right: -2.35rem;
+  .columns .alignfull:not(:where(.alignfull .alignfull)) {
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
   }
 }
 
@@ -493,7 +490,8 @@ big {
 .aligncenter {
   clear: both;
   display: block;
-  margin: 0 auto;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 @media (min-width: 960px) {
@@ -1657,7 +1655,7 @@ textarea {
 .wp-block-group.is-style-slant-bottom-right, .wp-block-group.is-style-slant-bottom-left {
   --memberlite-slant-depth: clamp(2.5rem, 6vw, 5rem);
   border-bottom: var(--memberlite-slant-depth) solid transparent;
-  background-origin: border-box;
+  background-origin: border-box !important;
 }
 .wp-block-group.is-style-slant-bottom-right {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--memberlite-slant-depth)), 0 100%);
@@ -1689,11 +1687,11 @@ textarea {
   margin-left: var(--wp--preset--spacing--10);
 }
 .wp-block-accordion.is-style-accrdn-caret {
-  /* Reverse the chevron when the item is open (is-open is set in the editor and on the front end) */
+  /* Flip the chevron when the item is open (is-open is set in the editor and on the front end) */
 }
 .wp-block-accordion.is-style-accrdn-caret .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle:has(.wp-block-accordion-heading__toggle-icon:last-child)::after,
 .wp-block-accordion.is-style-accrdn-caret .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle:has(.wp-block-accordion-heading__toggle-icon:first-child)::before {
-  content: "\f077";
+  transform: rotate(-180deg);
 }
 .wp-block-accordion.is-style-accrdn-caret .wp-block-accordion-heading__toggle-icon {
   display: none;
@@ -2546,7 +2544,6 @@ textarea {
 
 .memberlite-variation-part-edit-link {
   opacity: 0;
-  transition: opacity 0.2s ease-in-out;
   position: absolute;
   right: 50%;
   transform: translateX(50%);
@@ -2555,6 +2552,11 @@ textarea {
   padding: 0;
   border-radius: var(--wp--custom--border--radius);
   box-shadow: var(--wp--custom--button--shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .memberlite-variation-part-edit-link:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    transition: opacity var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
 }
 .memberlite-variation-part-edit-link svg {
   fill: currentColor;
@@ -3048,15 +3050,20 @@ body.mobile-nav-open {
   background-color: var(--memberlite-color-site-navigation-background);
   color: var(--memberlite-color-text);
   height: 100vh;
-  right: -100vw;
+  right: 0;
   overflow: auto;
   padding: var(--wp--preset--spacing--30);
   position: fixed;
   text-align: right;
   top: 0;
-  transition: right 0.5s;
+  transform: translateX(100%);
   width: 100vw;
   z-index: 100;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) #mobile-navigation:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    transition: transform var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
 }
 @media (min-width: 768px) {
   #mobile-navigation {
@@ -3064,7 +3071,7 @@ body.mobile-nav-open {
   }
 }
 #mobile-navigation.open {
-  right: 0;
+  transform: none;
 }
 #mobile-navigation ul {
   margin-right: 0;
@@ -3428,7 +3435,6 @@ body.sidebar-blog-none #content .masthead .columns > *:not(.memberlite-breadcrum
 .footer-widgets .post_author_avatar img {
   border-radius: 50%;
   transform: scale(0.8);
-  transition: transform 0.5s ease;
 }
 
 .site-footer.site-footer-default .site-info {
@@ -3476,8 +3482,12 @@ body.sidebar-blog-none #content .masthead .columns > *:not(.memberlite-breadcrum
   position: fixed;
   left: 1.5rem;
   transform: translateY(0.5rem);
-  transition: opacity 0.2s ease, transform 0.2s ease;
   z-index: 999;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .memberlite-back-to-top.floating:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    transition: opacity var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
 }
 .memberlite-back-to-top.floating.is-visible:not(.is-footer-visible) {
   opacity: 1;
@@ -3696,12 +3706,16 @@ body.sidebar-blog-none #content .masthead .columns > *:not(.memberlite-breadcrum
   order: 2;
 }
 
+:is(.memberlite-layout-sidebar-right, .memberlite-layout-sidebar-left).memberlite-banner-hidden #content > .row {
+  margin-top: var(--wp--preset--spacing--50);
+}
+
 :is(.page, .single):is(.memberlite-layout-narrow, .memberlite-layout-contained, .memberlite-layout-full-width) .alignfull,
 :is(.page, .single):is(.memberlite-layout-narrow, .memberlite-layout-contained, .memberlite-layout-full-width) .alignwide,
 .page-template-blank .alignfull,
 .page-template-blank .alignwide {
-  margin-right: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw + var(--memberlite-scrollbar-width, 0px) / 2);
+  margin-left: calc(50% - 50vw + var(--memberlite-scrollbar-width, 0px) / 2);
   max-width: 1000%;
   width: auto;
 }
@@ -4176,4 +4190,114 @@ body.sidebar-blog-none #content .masthead .columns > *:not(.memberlite-breadcrum
   background: transparent;
   border-color: 1px solid light-dark(color-mix(in srgb, var(--memberlite-color-text), white 12%), color-mix(in srgb, var(--memberlite-color-text), black 60%));
   border-radius: var(--wp--custom--border--radius);
+}
+
+/*--------------------------------------------------------------
+ MOTION
+--------------------------------------------------------------*/
+/*--------------------------------------------------------------
+ 7.0 Motion
+--------------------------------------------------------------*/
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) button:where(:not(.pmpro_btn, .pmpro_btn-plain, .menu-toggle, .wp-block-accordion-heading__toggle, .customize-partial-edit-shortcut-button)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)),
+  :where(body.memberlite-has-motion) input:is([type=button], [type=reset], [type=submit]):where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)),
+  :where(body.memberlite-has-motion) .btn:where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)),
+  :where(body.memberlite-has-motion) a.comment-reply-link:where(:not(.memberlite-no-motion, .memberlite-no-motion *)),
+  :where(body.memberlite-has-motion) .wp-block-button__link:where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    transition: color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), background-color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), border-color var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), box-shadow var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), transform var(--wp--custom--motion--duration--press, 120ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+  :where(body.memberlite-has-motion) button:where(:not(.pmpro_btn, .pmpro_btn-plain, .menu-toggle, .wp-block-accordion-heading__toggle, .customize-partial-edit-shortcut-button)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)):active,
+  :where(body.memberlite-has-motion) input:is([type=button], [type=reset], [type=submit]):where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)):active,
+  :where(body.memberlite-has-motion) .btn:where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)):active,
+  :where(body.memberlite-has-motion) a.comment-reply-link:where(:not(.memberlite-no-motion, .memberlite-no-motion *)):active,
+  :where(body.memberlite-has-motion) .wp-block-button__link:where(:not(.pmpro_btn, .pmpro_btn-plain)):where(:not(.memberlite-no-motion, .memberlite-no-motion *)):active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .wp-block-button:is(.is-style-arrow-fill, .is-style-arrow-plain) a:where(:not(.memberlite-no-motion, .memberlite-no-motion *))::after {
+    transition: transform var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+  :where(body.memberlite-has-motion) .wp-block-button:is(.is-style-arrow-fill, .is-style-arrow-plain) a:where(:not(.memberlite-no-motion, .memberlite-no-motion *)):focus-visible::after {
+    transform: translateX(-3px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :where(body.memberlite-has-motion) .wp-block-button:is(.is-style-arrow-fill, .is-style-arrow-plain) a:where(:not(.memberlite-no-motion, .memberlite-no-motion *)):hover::after {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .wp-block-accordion-panel:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    overflow: clip;
+    overflow-clip-margin: 12px;
+    transition: height var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), padding-block var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), margin-block-start var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), content-visibility var(--wp--custom--motion--duration--ui, 240ms) allow-discrete;
+  }
+  :where(body.memberlite-has-motion) .wp-block-accordion-panel:where(:not(.memberlite-no-motion, .memberlite-no-motion *))[hidden] {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .wp-block-accordion.is-style-accrdn-caret .wp-block-accordion-heading__toggle:where(:not(.memberlite-no-motion, .memberlite-no-motion *))::before, :where(body.memberlite-has-motion) .wp-block-accordion.is-style-accrdn-caret .wp-block-accordion-heading__toggle:where(:not(.memberlite-no-motion, .memberlite-no-motion *))::after {
+    transition: transform var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .wp-block-details:where(:not(.memberlite-no-motion, .memberlite-no-motion *))::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 12px;
+    transition: block-size var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), content-visibility var(--wp--custom--motion--duration--ui, 240ms) allow-discrete;
+  }
+  :where(body.memberlite-has-motion) .wp-block-details:where(:not(.memberlite-no-motion, .memberlite-no-motion *))[open]::details-content {
+    block-size: auto;
+  }
+  :where(body.memberlite-has-motion) .wp-block-details:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) > summary::before {
+    transition: transform var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.memberlite-has-motion .wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+    transition: transform var(--wp--custom--motion--duration--ui, 240ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+}
+body:not(.memberlite-has-motion) .wp-block-accordion-item,
+body:not(.memberlite-has-motion) .wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon,
+body .memberlite-no-motion .wp-block-accordion-item,
+body .memberlite-no-motion .wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+  transition: none;
+}
+
+body .wp-block-accordion-item.memberlite-no-motion {
+  transition: none;
+}
+body .wp-block-accordion-item.memberlite-no-motion > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+  transition: none;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .site-header :is(#site-navigation, .memberlite-nav-menu, .member-navigation, .header-right .widget_nav_menu) li > button ~ .sub-menu:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), translate var(--wp--custom--motion--duration--hover, 180ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), display var(--wp--custom--motion--duration--hover, 180ms) allow-discrete;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  :where(body.memberlite-has-motion) .site-header :is(#site-navigation, .memberlite-nav-menu, .member-navigation, .header-right .widget_nav_menu) li > button[aria-expanded=true] ~ .sub-menu:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+    opacity: 1;
+    translate: none;
+    transition: opacity var(--wp--custom--motion--duration--enter, 300ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), translate var(--wp--custom--motion--duration--enter, 300ms) var(--wp--custom--motion--ease--out, cubic-bezier(0.23, 1, 0.32, 1)), display var(--wp--custom--motion--duration--enter, 300ms) allow-discrete;
+  }
+  @starting-style {
+    :where(body.memberlite-has-motion) .site-header :is(#site-navigation, .memberlite-nav-menu, .member-navigation, .header-right .widget_nav_menu) li > button[aria-expanded=true] ~ .sub-menu:where(:not(.memberlite-no-motion, .memberlite-no-motion *)) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
 }

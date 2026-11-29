@@ -4,7 +4,7 @@
  *
  * @package Memberlite
  */
-define( 'MEMBERLITE_VERSION', '8.0.1' );
+define( 'MEMBERLITE_VERSION', '8.0.2' );
 define( 'MEMBERLITE_URL', get_template_directory_uri() );
 define( 'MEMBERLITE_DIR', get_template_directory() );
 
@@ -377,7 +377,7 @@ add_filter( 'dynamic_sidebar_params', 'memberlite_footer_widget_col_class' );
 /**
  * Get the URL of the current request, for use as a "Log In" or "Log Out" redirect.
  *
- * @since TBD
+ * @since 8.0.2
  *
  * @return string The current URL, or the home URL if the request URI is unavailable.
  */

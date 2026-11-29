@@ -228,7 +228,7 @@ function memberlite_get_cpt_display_settings(): array {
  * A CPT with no saved value falls back to the Posts & Archives value.
  *
  * @since 8.0.1
- * @since TBD Added the `$post_type` parameter.
+ * @since 8.0.2 Added the `$post_type` parameter.
  *
  * @param string      $setting   A setting ID from memberlite_get_cpt_display_settings().
  * @param string|null $post_type Post type to get the setting for. Default null for the current view.

@@ -485,7 +485,7 @@ function memberlite_should_masthead_render(): bool {
 /**
  * Determine if the masthead prints the title with the `page-title` ID.
  *
- * @since TBD
+ * @since 8.0.2
  * @return bool
  */
 function memberlite_masthead_has_title(): bool {
