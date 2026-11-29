@@ -53,6 +53,7 @@ a.comment-reply-link,
 .wp-block-accordion-panel {
 	@include motion {
 		overflow: clip;
+		overflow-clip-margin: 12px;
 		transition: height $motion-ui $ease-out, padding-block $motion-ui $ease-out, margin-block-start $motion-ui $ease-out, content-visibility $motion-ui allow-discrete;
 
 		&[hidden] {
@@ -75,6 +76,7 @@ a.comment-reply-link,
 		&::details-content {
 			block-size: 0;
 			overflow: clip;
+			overflow-clip-margin: 12px;
 			transition: block-size $motion-ui $ease-out, content-visibility $motion-ui allow-discrete;
 		}
 

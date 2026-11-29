@@ -166,7 +166,7 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 ```
 
-The script adds `is-inview` to the element when 30% of it is visible. It adds the class `memberlite-motion` to `<html>` only while motion is allowed, so scope any "before" state to that class. Without JavaScript, in print, with the setting off, with reduced motion, or inside `.memberlite-no-motion`, the element is simply shown. Elements already on screen when the page loads are shown right away, with no effect.
+The script adds `is-inview` to the element when 30% of it is visible, or, for an element taller than the screen, when it fills 30% of the screen. It adds the class `memberlite-motion` to `<html>` only while motion is allowed, so scope any "before" state to that class. Without JavaScript, in print, with the setting off, with reduced motion, or inside `.memberlite-no-motion`, the element is simply shown. Elements already on screen when the page loads are shown right away, with no effect.
 
 ```css
 .memberlite-motion [data-memberlite-inview]:not(.is-inview) {

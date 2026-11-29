@@ -1,7 +1,8 @@
 /**
  * Memberlite in-view hook for child themes.
  *
- * Adds `is-inview` to each `[data-memberlite-inview]` element once 30% of it is visible.
+ * Adds `is-inview` to each `[data-memberlite-inview]` element once 30% of it is visible
+ * (or, for an element taller than the screen, once it fills 30% of the screen).
  * Adds `memberlite-motion` to <html> only while motion is allowed, so CSS that hides an
  * element before it comes into view should be scoped to `.memberlite-motion`.
  *
@@ -41,14 +42,15 @@
 			return;
 		}
 
+		// Low thresholds let elements taller than the viewport qualify by visible height.
 		observer = new IntersectionObserver( function ( entries ) {
 			entries.forEach( function ( entry ) {
-				if ( entry.isIntersecting ) {
+				if ( entry.isIntersecting && ( entry.intersectionRatio >= 0.3 || entry.intersectionRect.height >= 0.3 * window.innerHeight ) ) {
 					show( entry.target );
 					observer.unobserve( entry.target );
 				}
 			} );
-		}, { threshold: 0.3 } );
+		}, { threshold: [ 0, 0.01, 0.03, 0.1, 0.3 ] } );
 
 		document.querySelectorAll( SELECTOR ).forEach( function ( el ) {
 			if ( el.closest( '.memberlite-no-motion' ) || isOnScreen( el ) ) {
@@ -61,11 +63,18 @@
 		root.classList.add( 'memberlite-motion' );
 	}
 
-	reduce.addEventListener( 'change', function () {
+	function onReduceChange() {
 		if ( reduce.matches ) {
 			showAll();
 		}
-	} );
+	}
+
+	// Safari 13 and older only support addListener.
+	if ( reduce.addEventListener ) {
+		reduce.addEventListener( 'change', onReduceChange );
+	} else if ( reduce.addListener ) {
+		reduce.addListener( onReduceChange );
+	}
 	window.addEventListener( 'beforeprint', showAll );
 
 	if ( document.readyState === 'loading' ) {
