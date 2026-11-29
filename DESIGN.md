@@ -199,7 +199,7 @@ Pattern slugs start with `memberlite/`. Find them in the inserter under these ca
 ### Where settings live
 
 - **Appearance > Customize:** colors, fonts, motion, the default layout for each kind of page, header and footer variations, breadcrumbs, and post display settings. Sections: General, Header, Footer, Pages, Posts & Archives, Other Post Types, Breadcrumbs, Typography, Colors.
-- **Block editor sidebar** (per item): **Layout** (pages, posts, and custom post types), **Page Settings** (pages: masthead banner, title, breadcrumbs, page navigation), **Template Settings** (pages: hide header or footer, header and footer override; header variations: sticky header), and **Banner Image**.
+- **Block editor sidebar** (per item): **Layout** (pages, posts, and custom post types), **Page Settings** (pages: masthead banner, title, breadcrumbs, page navigation; posts and custom post types get the same panel named for the type, such as Post Settings, where posts have no title or text alignment setting), **Template Settings** (pages: hide header or footer, header and footer override; header variations: sticky header), and **Banner Image**.
 - **Memberlite admin menu:** Headers, Footers, Custom Menus, Custom Sidebars, Tools (import, export, or reset theme settings), and Alerts (content or settings that an update changed, with fixes).
 
 ### Layouts
@@ -238,7 +238,7 @@ Headers and footers can be built in the block editor. Each variation is a post o
 
 ### Plugin integrations
 
-Memberlite loads extra styles and settings for Paid Memberships Pro, LifterLMS, WooCommerce, bbPress, and BuddyPress, only when that plugin is active (`inc/integrations/`). With Paid Memberships Pro, checking **Override PMPro Colors** in the Customizer's Colors section makes PMPro use the Memberlite colors instead of its own color settings.
+Memberlite loads extra styles and settings for Paid Memberships Pro, LifterLMS, WooCommerce, bbPress, and BuddyPress, only when that plugin is active (`inc/integrations/`). With Paid Memberships Pro, checking **Override PMPro Colors** in the Customizer's Colors section makes PMPro use the Memberlite colors instead of its own color settings. PMPro's buttons, outline buttons and links then use the Button color.
 
 ### Changed in 8.0
 

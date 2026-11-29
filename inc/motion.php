@@ -7,13 +7,13 @@
  * theme animates. A visitor's `prefers-reduced-motion: reduce` setting turns motion off either way.
  *
  * @package Memberlite
- * @since TBD
+ * @since 8.0.2
  */
 
 /**
  * Whether the "Add Subtle Motion" setting is on.
  *
- * @since TBD
+ * @since 8.0.2
  *
  * @return bool
  */
@@ -25,7 +25,7 @@ function memberlite_has_motion(): bool {
 	/**
 	 * Filter whether the theme's motion is on.
 	 *
-	 * @since TBD
+	 * @since 8.0.2
 	 *
 	 * @param bool $has_motion True when the "Add Subtle Motion" setting is on.
 	 */
@@ -37,7 +37,7 @@ function memberlite_has_motion(): bool {
  *
  * `@view-transition` can't be scoped to a body class, so it's printed only when the setting is on.
  *
- * @since TBD
+ * @since 8.0.2
  */
 function memberlite_view_transitions_style() {
 	if ( ! memberlite_has_motion() ) {
@@ -52,7 +52,7 @@ add_action( 'wp_head', 'memberlite_view_transitions_style' );
 /**
  * Register the in-view script. Child themes enqueue it with wp_enqueue_script( 'memberlite-motion' ).
  *
- * @since TBD
+ * @since 8.0.2
  */
 function memberlite_register_motion_script() {
 	wp_register_script(

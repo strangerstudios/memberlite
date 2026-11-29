@@ -135,7 +135,7 @@ Added in Memberlite 8.0. Code lives in `inc/layout.php`.
 | `contained` | Contained | The full 12-column container |
 | `full-width` | Full Width | Edge to edge, no `.row` (pages only) |
 
-Wide and full blocks break out of the column on single pages and posts with any no-sidebar layout.
+Wide and full blocks break out of the column on single pages and posts with any no-sidebar layout. The breakout adds back half of `--memberlite-scrollbar-width`, which `js/memberlite.js` sets on `<html>`, so a classic scrollbar doesn't cause horizontal scrolling.
 
 ### Contexts and settings
 
@@ -158,6 +158,18 @@ Use the `memberlite_layout_choices` filter to change which layouts a context off
 Posts, pages and the CPTs from `memberlite_customizer_cpts` get a **Layout** panel in the block editor. The layout picker only shows on the default template; on any other page template the theme registers, the panel says the template controls the layout. It saves `_memberlite_layout` post meta (`''` = Default). When the layout has a sidebar, the panel also has the custom sidebar settings (`_memberlite_custom_sidebar`, `_memberlite_default_sidebar`, `_memberlite_hide_children`) that used to live in the classic Custom Sidebar metabox. The metabox still shows in the classic editor.
 
 The page set as the Posts page uses the `archive` context, and its Layout overrides the blog index.
+
+Pages, posts and every post type with a Banner Image panel also get a settings panel named for the type (Page Settings, Post Settings, Course Settings). Its meta is registered in `inc/editor-settings.php`, and each control shows only when its setting is registered for the post type:
+
+| Setting | Meta key | Pages | Posts | CPTs |
+|---|---|---|---|---|
+| Show Masthead Banner | `_memberlite_banner_show` | ✓ | ✓ | ✓ |
+| Hide Title | `_memberlite_banner_hide_title` | ✓ | | ✓ |
+| Hide Breadcrumbs | `_memberlite_banner_hide_breadcrumbs` | ✓ | ✓ | ✓ |
+| Masthead Text Alignment | `_memberlite_banner_text_alignment` | ✓ | | ✓ |
+| Hide Prev/Next Navigation | `_memberlite_hide_page_nav` | ✓ | ✓ | ✓ |
+
+Hide Breadcrumbs and Hide Prev/Next Navigation only show when that feature is on for the post type in the Customizer.
 
 ### Resolution order
 

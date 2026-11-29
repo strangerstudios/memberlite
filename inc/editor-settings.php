@@ -225,7 +225,7 @@ add_action( 'wp_loaded', 'memberlite_register_banner_image_post_meta' );
  * registered Banner Image, which already support custom fields and the REST API. Single posts show a byline
  * in the masthead instead of a page title, so they don't get Hide Title or Masthead Text Alignment.
  *
- * @since TBD
+ * @since 8.0.2
  * @return void
  */
 function memberlite_register_post_type_settings_post_meta(): void {
@@ -268,7 +268,7 @@ add_action( 'wp_loaded', 'memberlite_register_post_type_settings_post_meta' );
 /**
  * Sanitize the `_memberlite_banner_text_alignment` meta value.
  *
- * @since TBD
+ * @since 8.0.2
  *
  * @param mixed $value 'centered', or anything else for the default left alignment.
  * @return string
