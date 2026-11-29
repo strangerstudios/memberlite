@@ -114,16 +114,29 @@ body .wp-block-accordion-item.memberlite-no-motion {
 }
 
 // -----------------------------------------------------------------------------
-// Header: submenus fade in
+// Header: submenus fade and slide in, and fade out on close
 // -----------------------------------------------------------------------------
+
+.site-header :is(#site-navigation, .memberlite-nav-menu, .member-navigation, .header-right .widget_nav_menu) li > button ~ .sub-menu {
+	@include breakpoint(tablet) {
+		@include motion {
+			opacity: 0;
+			translate: 0 -4px;
+			transition: opacity $motion-hover $ease-out, translate $motion-hover $ease-out, display $motion-hover allow-discrete;
+		}
+	}
+}
 
 .site-header :is(#site-navigation, .memberlite-nav-menu, .member-navigation, .header-right .widget_nav_menu) li > button[aria-expanded="true"] ~ .sub-menu {
 	@include breakpoint(tablet) {
 		@include motion {
-			transition: opacity $motion-ui $ease-out;
+			opacity: 1;
+			translate: none;
+			transition: opacity $motion-enter $ease-out, translate $motion-enter $ease-out, display $motion-enter allow-discrete;
 
 			@starting-style {
 				opacity: 0;
+				translate: 0 -4px;
 			}
 		}
 	}
