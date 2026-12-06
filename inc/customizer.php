@@ -1139,8 +1139,8 @@ class Memberlite_Customize {
 			:root {
 				color-scheme: <?php echo memberlite_is_dark_color( $active_colors['background_color'] ) ? 'dark' : 'light'; ?>;
 				--memberlite-content-width: <?php echo esc_html( $content_width ); ?>;
-				--memberlite-body-font: <?php echo esc_html( $body_font ); ?>, sans-serif;
-				--memberlite-header-font: <?php echo esc_html( $header_font ); ?>, sans-serif;
+				--memberlite-body-font: <?php echo memberlite_get_css_font_family_name( $body_font ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>, sans-serif;
+				--memberlite-header-font: <?php echo memberlite_get_css_font_family_name( $header_font ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>, sans-serif;
 			<?php
 			$color_map = memberlite_get_color_preset_map();
 			foreach ( $color_map as $setting_key => $preset ) {
