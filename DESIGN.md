@@ -27,8 +27,8 @@ Colors come from the active color scheme, set in Appearance > Customize > Colors
 | `buttons-hover` | Legacy button hover color, kept for existing content | Don't use in new designs; hover colors come from each button's own color |
 | `borders` | Rules, dividers, card borders | — |
 | `site-navigation-background` | Navigation bar background | `site-navigation-link` |
-| `page-masthead-background` | Page title banner background | `page-masthead` |
-| `footer-widgets-background` | Footer widget area background | `footer-widgets` |
+| `page-masthead-bg` | Page title banner background | `page-masthead-text` |
+| `footer-widgets-bg` | Footer widget area background | `footer-widgets-text` |
 | `white` | Static white | Dark backgrounds |
 
 Color schemes can be light or dark. Never assume `base` is white.

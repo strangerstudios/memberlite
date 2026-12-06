@@ -746,10 +746,10 @@ function memberlite_clean_editor_color_palette( $editor_settings, $context ) {
 		'base',
 		'site-navigation-background',
 		'site-navigation-link',
-		'page-masthead-background',
-		'page-masthead',
-		'footer-widgets-background',
-		'footer-widgets',
+		'page-masthead-bg',
+		'page-masthead-text',
+		'footer-widgets-bg',
+		'footer-widgets-text',
 		'white'
 	);
 
