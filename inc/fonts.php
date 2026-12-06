@@ -60,6 +60,21 @@ function memberlite_get_font( $font_type, $nicename = false ) {
 }
 
 /**
+ * Format a font family name for use in a CSS font-family value.
+ *
+ * Quotes the name so names with a word starting in a digit, like "Exo 2" or
+ * "Source Serif 4", are valid CSS. Characters outside letters, digits, spaces,
+ * hyphens, and underscores are removed, so the result is safe to print in a style block.
+ *
+ * @since TBD
+ * @param string $name Font family name.
+ * @return string Quoted font family name.
+ */
+function memberlite_get_css_font_family_name( $name ) {
+	return '"' . trim( preg_replace( '/[^\p{L}\p{N} _-]/u', '', (string) $name ) ) . '"';
+}
+
+/**
  * Look up a font display name from a fontFamilies array.
  *
  * Used inside the wp_theme_json_data_theme filter to avoid circular calls
@@ -146,8 +161,8 @@ function memberlite_filter_theme_json_fonts( $theme_json ) {
 			$font_families = array_merge( $font_families, $group );
 		}
 	}
-	$theme_json_data['settings']['custom']['heading']['fontFamily'] = memberlite_get_font_name_from_json_data( memberlite_get_font( 'header_font' ), $font_families );
-	$theme_json_data['settings']['custom']['body']['fontFamily']    = memberlite_get_font_name_from_json_data( memberlite_get_font( 'body_font' ), $font_families );
+	$theme_json_data['settings']['custom']['heading']['fontFamily'] = memberlite_get_css_font_family_name( memberlite_get_font_name_from_json_data( memberlite_get_font( 'header_font' ), $font_families ) );
+	$theme_json_data['settings']['custom']['body']['fontFamily']    = memberlite_get_css_font_family_name( memberlite_get_font_name_from_json_data( memberlite_get_font( 'body_font' ), $font_families ) );
 
 	// Update the theme.json object.
 	return $theme_json->update_with( $theme_json_data );
