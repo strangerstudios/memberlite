@@ -217,7 +217,18 @@ function memberlite_template_demo_url( $template ) {
 }
 
 /**
- * Clear the cached catalog (Memberlite > Templates > Refresh).
+ * URL that clears the cached catalog and returns to Memberlite > Templates.
+ *
+ * @since TBD
+ *
+ * @return string
+ */
+function memberlite_templates_refresh_url() {
+	return wp_nonce_url( admin_url( 'admin-post.php?action=memberlite_refresh_templates' ), 'memberlite_refresh_templates' );
+}
+
+/**
+ * Clear the cached catalog (Memberlite > Templates > Refresh List).
  *
  * @since TBD
  */

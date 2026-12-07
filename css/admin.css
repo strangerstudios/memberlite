@@ -780,10 +780,6 @@ body[class*="toplevel_page_memberlite-"] #footer-left a {
 	margin: 0;
 }
 
-.memberlite_admin .memberlite-templates-refresh {
-	margin: 0;
-}
-
 .memberlite_admin .memberlite-templates {
 	display: grid;
 	gap: var(--memberlite--spacing--medium);
