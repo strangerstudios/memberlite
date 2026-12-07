@@ -764,3 +764,85 @@ body[class*="toplevel_page_memberlite-"] #footer-left a {
 .memberlite_admin .memberlite_alert .memberlite_section_actions form {
 	margin: 0;
 }
+
+/* Templates */
+.memberlite_admin .memberlite-templates-toolbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--memberlite--spacing--small);
+	justify-content: space-between;
+	margin: var(--memberlite--spacing--small) 0 calc( var(--memberlite--spacing--medium) / 2 );
+}
+
+.memberlite_admin .memberlite-templates-toolbar .subsubsub {
+	float: none;
+	margin: 0;
+}
+
+.memberlite_admin .memberlite-templates-refresh {
+	margin: 0;
+}
+
+.memberlite_admin .memberlite-templates {
+	display: grid;
+	gap: var(--memberlite--spacing--medium);
+	grid-template-columns: repeat( auto-fill, minmax( 280px, 1fr ) );
+	margin: 0;
+}
+
+.memberlite_admin .memberlite-template {
+	background: #fff;
+	border: 1px solid var(--memberlite--border--color);
+	border-radius: var(--memberlite--border--radius);
+	box-shadow: var(--memberlite--box-shadow);
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+}
+
+.memberlite_admin .memberlite-template-shot {
+	aspect-ratio: 16 / 10;
+	background: var(--memberlite--color--blue-lightest);
+	border-bottom: 1px solid var(--memberlite--border--color);
+	overflow: hidden;
+}
+
+.memberlite_admin .memberlite-template-shot img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	object-position: top center;
+	width: 100%;
+}
+
+.memberlite_admin .memberlite-template-body {
+	flex: 1;
+	padding: calc( var(--memberlite--spacing--medium) / 2 ) calc( var(--memberlite--spacing--medium) / 2 ) 0;
+}
+
+.memberlite_admin .memberlite-template-hub {
+	color: #646970;
+	font-size: 12px;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.memberlite_admin h2.memberlite-template-name {
+	color: var(--memberlite--color--almost-black);
+	font-size: 16px;
+	margin: 4px 0 6px;
+}
+
+.memberlite_admin .memberlite-template-description {
+	color: #50575e;
+	margin: 0;
+}
+
+.memberlite_admin .memberlite-template-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--memberlite--spacing--small);
+	padding: calc( var(--memberlite--spacing--medium) / 2 );
+}
