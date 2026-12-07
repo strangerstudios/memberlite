@@ -64,44 +64,44 @@ Explorer
 <!-- /wp:group --></div>
 <!-- /wp:pmpro/single-level -->
 
-<!-- wp:pmpro/single-level {"selected_membership_level":"2","className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|10","padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"backgroundColor":"page-masthead-background","layout":{"type":"constrained"}} -->
-<div class="wp-block-pmpro-single-level is-style-card has-page-masthead-background-background-color has-background" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20)"><!-- wp:pmpro/single-level-name {"textAlign":"center","selected_membership_level":"2","style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead"} -->
+<!-- wp:pmpro/single-level {"selected_membership_level":"2","className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|10","padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20","left":"var:preset|spacing|20","right":"var:preset|spacing|20"}}},"backgroundColor":"page-masthead-bg","layout":{"type":"constrained"}} -->
+<div class="wp-block-pmpro-single-level is-style-card has-page-masthead-bg-background-color has-background" style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--20)"><!-- wp:pmpro/single-level-name {"textAlign":"center","selected_membership_level":"2","style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text"} -->
 Mastery Pass
 <!-- /wp:pmpro/single-level-name -->
 
-<!-- wp:pmpro/single-level-price {"textAlign":"center","selected_membership_level":"2","style":{"typography":{"fontStyle":"normal","fontWeight":"400"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead","fontSize":"32","fontFamily":"heading"} /-->
+<!-- wp:pmpro/single-level-price {"textAlign":"center","selected_membership_level":"2","style":{"typography":{"fontStyle":"normal","fontWeight":"400"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text","fontSize":"32","fontFamily":"heading"} /-->
 
 <!-- wp:pmpro/checkout-button {"selected_membership_level":"2","textAlign":"center","backgroundColor":"color-action","className":"","text":<?php echo memberlite_get_pattern_attr_json( __( 'Buy Now', 'memberlite' ) ); ?>} -->
 <div class="wp-block-buttons has-text-align-center"><div class="wp-block-button"><a class="wp-block-button__link wp-block-pmpro-checkout-button has-color-action-background-color has-background has-text-align-center wp-element-button" href="<?php echo esc_url( memberlite_get_pattern_checkout_url( 2 ) ); ?>"><?php esc_html_e( 'Buy Now', 'memberlite' ); ?></a></div></div>
 <!-- /wp:pmpro/checkout-button -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead","fontSize":"21"} -->
-<p class="has-page-masthead-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text","fontSize":"21"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead"} -->
-<p class="has-page-masthead-color has-text-color has-link-color"><strong><?php esc_html_e( 'Learn at your own pace', 'memberlite' ); ?></strong></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color"><strong><?php esc_html_e( 'Learn at your own pace', 'memberlite' ); ?></strong></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead","fontSize":"21"} -->
-<p class="has-page-masthead-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text","fontSize":"21"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead"} -->
-<p class="has-page-masthead-color has-text-color has-link-color"><strong><?php esc_html_e( 'Real project files included', 'memberlite' ); ?></strong></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color"><strong><?php esc_html_e( 'Real project files included', 'memberlite' ); ?></strong></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead","fontSize":"21"} -->
-<p class="has-page-masthead-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
+<div class="wp-block-group"><!-- wp:paragraph {"style":{"typography":{"fontStyle":"normal","fontWeight":"700"},"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text","fontSize":"21"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color has-21-font-size" style="font-style:normal;font-weight:700">[fa icon="circle-check" size="2x"]</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}}},"textColor":"page-masthead"} -->
-<p class="has-page-masthead-color has-text-color has-link-color"><strong><?php esc_html_e( 'Beginner friendly', 'memberlite' ); ?></strong></p>
+<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}}},"textColor":"page-masthead-text"} -->
+<p class="has-page-masthead-text-color has-text-color has-link-color"><strong><?php esc_html_e( 'Beginner friendly', 'memberlite' ); ?></strong></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:pmpro/single-level --></div>
