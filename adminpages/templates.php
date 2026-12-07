@@ -143,6 +143,7 @@ function memberlite_templates_page() {
 					 *     @type string   $hub         Use-case hub key.
 					 *     @type string[] $features    Feature keys.
 					 *     @type string[] $addons      Plugin slugs the template needs.
+					 *     @type int      $order       Catalog sort position.
 					 *     @type string   $preview_url Live preview on templates.pmpro.site.
 					 *     @type string   $image_url   Screenshot URL.
 					 * }

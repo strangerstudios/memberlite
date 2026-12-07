@@ -34,6 +34,17 @@ function memberlite_templates_catalog_url() {
 }
 
 /**
+ * Transient key for the cached catalog, unique to the catalog URL.
+ *
+ * @since TBD
+ *
+ * @return string
+ */
+function memberlite_templates_cache_key() {
+	return 'memberlite_templates_' . md5( memberlite_templates_catalog_url() );
+}
+
+/**
  * Get the template catalog, cached for 12 hours.
  *
  * @since TBD
@@ -41,7 +52,8 @@ function memberlite_templates_catalog_url() {
  * @return array|WP_Error List of templates sorted by catalog order, or an error if the catalog could not be loaded.
  */
 function memberlite_get_templates() {
-	$cached = get_transient( 'memberlite_templates_catalog' );
+	$cache_key = memberlite_templates_cache_key();
+	$cached    = get_transient( $cache_key );
 	if ( is_array( $cached ) ) {
 		return ! empty( $cached['error'] ) ? new WP_Error( 'memberlite_templates_unavailable', $cached['error'] ) : $cached['templates'];
 	}
@@ -49,11 +61,11 @@ function memberlite_get_templates() {
 	$templates = memberlite_fetch_templates();
 	if ( is_wp_error( $templates ) ) {
 		// Remember the failure briefly so a down catalog doesn't slow every page load.
-		set_transient( 'memberlite_templates_catalog', array( 'error' => $templates->get_error_message() ), 15 * MINUTE_IN_SECONDS );
+		set_transient( $cache_key, array( 'error' => $templates->get_error_message() ), 15 * MINUTE_IN_SECONDS );
 		return $templates;
 	}
 
-	set_transient( 'memberlite_templates_catalog', array( 'templates' => $templates ), 12 * HOUR_IN_SECONDS );
+	set_transient( $cache_key, array( 'templates' => $templates ), 12 * HOUR_IN_SECONDS );
 	return $templates;
 }
 
@@ -215,7 +227,7 @@ function memberlite_refresh_templates() {
 	}
 	check_admin_referer( 'memberlite_refresh_templates' );
 
-	delete_transient( 'memberlite_templates_catalog' );
+	delete_transient( memberlite_templates_cache_key() );
 
 	wp_safe_redirect( admin_url( 'admin.php?page=memberlite-templates' ) );
 	exit;
