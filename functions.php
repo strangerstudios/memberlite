@@ -588,6 +588,10 @@ require_once get_template_directory() . '/adminpages/sidebars.php';
 /* Tools */
 require_once get_template_directory() . '/adminpages/tools.php';
 
+/* Templates */
+require_once get_template_directory() . '/inc/templates.php';
+require_once get_template_directory() . '/adminpages/templates.php';
+
 /* Alerts */
 require_once get_template_directory() . '/inc/alerts.php';
 require_once get_template_directory() . '/adminpages/alerts.php';

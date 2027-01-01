@@ -85,6 +85,15 @@ Memberlite includes formatting for LifterLMS, WooCommerce, bbPress, and BuddyPre
 
 [Install Paid Memberships Pro »](https://www.paidmembershipspro.com/documentation/download/)
 
+== External Services ==
+Memberlite connects to these services run by Stranger Studios, the makers of Memberlite and Paid Memberships Pro:
+
+* **Theme updates:** license.paidmembershipspro.com, to check for a new Memberlite version. This runs when WordPress checks for theme updates, at most once a day. Like any WordPress request, it includes your site's URL.
+* **Translations:** translate.strangerstudios.com, to download Memberlite translations, when you open the Themes, Plugins or Updates screen.
+* **Starter templates:** new.pmpro.site, when you open Memberlite > Templates. Your site downloads the template list, at most once every 12 hours, and your browser loads the template screenshots from the same server. Preview opens templates.pmpro.site, and Try it free opens new.pmpro.site.
+
+No other information about your site or its members is sent.
+
 == Changelog ==
 
 = 8.0.2 - 2026-11-29 =

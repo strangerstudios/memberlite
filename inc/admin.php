@@ -20,6 +20,8 @@ function memberlite_add_pages() {
 	// Memberlite admin subpages.
 	add_submenu_page( 'memberlite-dashboard', __( 'Dashboard', 'memberlite' ), __( 'Dashboard', 'memberlite' ), 'edit_theme_options', 'memberlite-dashboard', 'memberlite_dashboard' );
 
+	add_submenu_page( 'memberlite-dashboard', __( 'Starter Templates', 'memberlite' ), __( 'Templates', 'memberlite' ), 'edit_theme_options', 'memberlite-templates', 'memberlite_templates_page' );
+
 	add_submenu_page( 'memberlite-dashboard', __( 'Headers', 'memberlite' ), __( 'Headers', 'memberlite' ), 'edit_theme_options', 'edit.php?post_type=memberlite_header' );
 
 	add_submenu_page( 'memberlite-dashboard', __( 'Footers', 'memberlite' ), __( 'Footers', 'memberlite' ), 'edit_theme_options', 'edit.php?post_type=memberlite_footer' );
