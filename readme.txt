@@ -63,7 +63,7 @@ Memberlite makes it easy to customize the appearance and layout of your site usi
 == Adding Your Logo ==
 Use the Customize > Site Identity screen to add a custom logo (formatted for retina display), update your Site Title and Tagline, and toggle the display of your Site Title & Tagline.
 
-[Explore Documentation on Custom Headers in Memberlite](https://www.paidmembershipspro.com/documentation/memberlite/site-branding/)
+[Explore Documentation on Custom Headers in Memberlite](https://www.paidmembershipspro.com/documentation/memberlite/customize/#site-identity)
 
 == Customize the Theme ==
 Use Appearance > Customize to change layouts, fonts, colors, header and footer variations, the copyright message and more. Set layout and banner options for a single page or post in the block editor sidebar.
