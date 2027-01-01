@@ -16,15 +16,18 @@
  * @since 4.0
  */
 function memberlite_checkForUpdates() {
+	// Update this to the version of the newest update below when adding one.
+	$memberlite_latest_db_version = '2026102201';
+
 	$memberlite_db_version = get_option( 'memberlite_db_version', 0 );
 
-	// Default DB version for Memberlite 4.0
+	// New sites start on the current version and skip the migrations below.
 	if ( empty( $memberlite_db_version ) ) {
-		$memberlite_db_version = '2018080101';
-		update_option( 'memberlite_db_version', $memberlite_db_version, 'no' );
+		update_option( 'memberlite_db_version', $memberlite_latest_db_version, 'no' );
 
 		// New sites start on the current layout defaults, see memberlite_maybe_migrate_layout_settings().
 		set_theme_mod( 'layout_version', 1 );
+		return;
 	}
 
 	// Memberlite 5.2.1 Update - Migrate the theme_mod for webfonts to single properties.
