@@ -90,22 +90,22 @@ function memberlite_get_color_preset_map(): array {
 			'label'   => __( 'Header Background', 'memberlite' ),
 		),
 		'bgcolor_page_masthead' => array(
-			'slug'    => 'page-masthead-background',
+			'slug'    => 'page-masthead-bg',
 			'css_var' => 'page-masthead-background',
 			'label'   => __( 'Page Masthead Background', 'memberlite' ),
 		),
 		'color_page_masthead' => array(
-			'slug'    => 'page-masthead',
+			'slug'    => 'page-masthead-text',
 			'css_var' => 'page-masthead',
 			'label'   => __( 'Page Masthead', 'memberlite' ),
 		),
 		'bgcolor_footer_widgets' => array(
-			'slug'    => 'footer-widgets-background',
+			'slug'    => 'footer-widgets-bg',
 			'css_var' => 'footer-widgets-background',
 			'label'   => __( 'Footer Widgets Background', 'memberlite' ),
 		),
 		'color_footer_widgets' => array(
-			'slug'    => 'footer-widgets',
+			'slug'    => 'footer-widgets-text',
 			'css_var' => 'footer-widgets',
 			'label'   => __( 'Footer Widgets', 'memberlite' ),
 		),
@@ -943,3 +943,124 @@ function memberlite_editor_button_state_css( $settings ) {
 	return $settings;
 }
 add_filter( 'block_editor_settings_all', 'memberlite_editor_button_state_css' );
+
+/**
+ * Get the renamed color preset slugs, mapped to their new slugs.
+ *
+ * The old slugs generated colliding classes: the text class for page-masthead-background
+ * and the background class for page-masthead were both has-page-masthead-background-color
+ * (the same for footer-widgets). Listed in their original palette order.
+ *
+ * @since TBD
+ *
+ * @return array Associative array of old slug => new slug.
+ */
+function memberlite_get_legacy_color_slugs(): array {
+	return array(
+		'page-masthead-background'  => 'page-masthead-bg',
+		'page-masthead'             => 'page-masthead-text',
+		'footer-widgets-background' => 'footer-widgets-bg',
+		'footer-widgets'            => 'footer-widgets-text',
+	);
+}
+
+/**
+ * Build CSS that keeps content saved with the renamed color slugs looking the same.
+ *
+ * Adds the old --wp--preset--color--{slug} variables as aliases of the new ones, and
+ * reproduces the old has-{slug}-color, has-{slug}-background-color and
+ * has-{slug}-border-color rules, including the class collision.
+ *
+ * Must print after the global styles. Core's rules are equal specificity and !important,
+ * so source order decides which color wins. Each rule skips elements that also have a
+ * class for a palette color that used to print after it, so those still win as before.
+ *
+ * @since TBD
+ *
+ * @return string CSS rules.
+ */
+function memberlite_get_legacy_color_css(): string {
+	$legacy_slugs = memberlite_get_legacy_color_slugs();
+
+	// Palette colors whose classes printed after the old slugs. Core prints each class once, at its first slug.
+	$later_slugs = array();
+	$seen_slugs  = array();
+	$palettes    = wp_get_global_settings( array( 'color', 'palette' ) );
+	if ( is_array( $palettes ) ) {
+		$last_new_slug = end( $legacy_slugs );
+		$after_last    = false;
+		foreach ( array( 'default', 'theme', 'custom' ) as $origin ) {
+			if ( empty( $palettes[ $origin ] ) || ! is_array( $palettes[ $origin ] ) ) {
+				continue;
+			}
+			foreach ( $palettes[ $origin ] as $entry ) {
+				if ( ! is_array( $entry ) || empty( $entry['slug'] ) ) {
+					continue;
+				}
+				$slug = _wp_to_kebab_case( $entry['slug'] );
+				if ( isset( $seen_slugs[ $slug ] ) ) {
+					continue;
+				}
+				$seen_slugs[ $slug ] = true;
+
+				if ( $last_new_slug === $slug ) {
+					$after_last = true;
+				} elseif ( $after_last && ! isset( $legacy_slugs[ $slug ] ) ) {
+					$later_slugs[] = $slug;
+				}
+			}
+		}
+	}
+
+	$aliases = array();
+	foreach ( $legacy_slugs as $old_slug => $new_slug ) {
+		$aliases[] = '--wp--preset--color--' . $old_slug . ':var(--wp--preset--color--' . $new_slug . ');';
+	}
+	$css = ':root{' . implode( '', $aliases ) . '}';
+
+	$properties = array(
+		'color'            => 'color',
+		'background-color' => 'background-color',
+		'border-color'     => 'border-color',
+	);
+	foreach ( $properties as $class_suffix => $property ) {
+		$not = '';
+		foreach ( $later_slugs as $slug ) {
+			$not .= ':not(.has-' . $slug . '-' . $class_suffix . ')';
+		}
+		// Zero specificity, so the rules match core's and don't override theme rules that already won.
+		if ( ! empty( $not ) ) {
+			$not = ':where(' . $not . ')';
+		}
+		foreach ( array_keys( $legacy_slugs ) as $old_slug ) {
+			$css .= '.has-' . $old_slug . '-' . $class_suffix . $not . '{' . $property . ':var(--wp--preset--color--' . $old_slug . ') !important;}';
+		}
+	}
+
+	return $css;
+}
+
+/**
+ * Add the legacy color slug CSS to the frontend.
+ *
+ * @since TBD
+ */
+function memberlite_enqueue_legacy_color_css() {
+	wp_add_inline_style( 'memberlite_style', memberlite_get_legacy_color_css() );
+}
+add_action( 'wp_enqueue_scripts', 'memberlite_enqueue_legacy_color_css', 20 );
+
+/**
+ * Add the legacy color slug CSS to the block editor.
+ *
+ * @since TBD
+ *
+ * @param array $settings Block editor settings.
+ * @return array Block editor settings.
+ */
+function memberlite_editor_legacy_color_css( $settings ) {
+	$settings['styles'][] = array( 'css' => memberlite_get_legacy_color_css() );
+
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'memberlite_editor_legacy_color_css' );

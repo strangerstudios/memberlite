@@ -10,8 +10,8 @@
  * @since Memberlite 8.0
  */
 ?>
-<!-- wp:group {"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead"}}},"spacing":{"blockGap":"var:preset|spacing|30","padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"backgroundColor":"page-masthead-background","textColor":"page-masthead","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-page-masthead-color has-page-masthead-background-background-color has-text-color has-background has-link-color" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"bottom","align":"wide"} -->
+<!-- wp:group {"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|page-masthead-text"}}},"spacing":{"blockGap":"var:preset|spacing|30","padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"backgroundColor":"page-masthead-bg","textColor":"page-masthead-text","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-page-masthead-text-color has-page-masthead-bg-background-color has-text-color has-background has-link-color" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:columns {"verticalAlignment":"bottom","align":"wide"} -->
 	<div class="wp-block-columns alignwide are-vertically-aligned-bottom"><!-- wp:column {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"verticalAlignment":"bottom","width":"66.66%"} -->
 		<div class="wp-block-column is-vertically-aligned-bottom" style="flex-basis:66.66%"><!-- wp:paragraph {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"1px"}}} -->
 			<p style="letter-spacing:1px;text-transform:uppercase"><strong><?php esc_html_e( 'Community', 'memberlite' ); ?></strong></p>
