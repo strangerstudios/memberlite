@@ -1,6 +1,6 @@
 === Memberlite ===
 Contributors: kimannwall, strangerstudios
-Requires at least: 6.4
+Requires at least: 6.6
 Tested up to: 7.1.5
 Requires PHP: 7.4
 Stable tag: 8.0.2
